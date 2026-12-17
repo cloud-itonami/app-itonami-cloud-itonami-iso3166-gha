@@ -8,20 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace evaluateComplianceScore {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    applicantName: {
-      displayName: 'ApplicantName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    complianceScore: {
-      displayName: 'ComplianceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,17 +29,17 @@ export namespace evaluateComplianceScore {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,26 +53,32 @@ export namespace evaluateComplianceScore {
       nullable: false;
       type: 'string';
     };
-    isGhaResident: {
-      displayName: 'IsGhaResident';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    reviewStatus: {
-      displayName: 'ReviewStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    submissionDate: {
-      displayName: 'SubmissionDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    tinNumber: {
-      displayName: 'TinNumber';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace evaluateComplianceScore {
   };
 
   /**
-   * Runs the active governor policies against an application to compute and assign a compliance score.
+   * Record a verified crosswalk edge from ISO3166-GHA.
    */
   export interface Params {
-    readonly applicantName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly complianceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isGhaResident?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submissionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tinNumber: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace evaluateComplianceScore {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the active governor policies against an application to compute and assign a compliance score.
+     * Record a verified crosswalk edge from ISO3166-GHA.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: evaluateComplianceScore.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<evaluateComplianceScore.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Runs the active governor policies against an application to compute and assign a compliance score.
+ * Record a verified crosswalk edge from ISO3166-GHA.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} applicantName
- * @param {ActionParam.PrimitiveType<"double">} [complianceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isGhaResident]
- * @param {ActionParam.PrimitiveType<"string">} [reviewStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} submissionDate
- * @param {ActionParam.PrimitiveType<"string">} tinNumber
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface evaluateComplianceScore extends ActionDefinition<evaluateComplianceScore.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'evaluateComplianceScore';
-    description: 'Runs the active governor policies against an application to compute and assign a compliance score.';
-    displayName: 'Evaluate Compliance Score';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-GHA.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      MarketEntryApplication: {
+      Iso3166GhaCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: evaluateComplianceScore.ParamsDefinition;
-    rid: 'ri.action.evaluate-compliance-score';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'evaluate-compliance-score';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: evaluateComplianceScore.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'evaluateComplianceScore';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'evaluate-compliance-score';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const evaluateComplianceScore: evaluateComplianceScore = {
-  apiName: 'evaluateComplianceScore',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'evaluate-compliance-score',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

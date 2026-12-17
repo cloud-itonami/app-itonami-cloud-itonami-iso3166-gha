@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Iso3166GhaSchemeEntry } from './Iso3166GhaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceRegulation {
+export namespace Iso3166GhaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'regulationCode'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'status'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingPolicies: GovernorPolicy.ObjectSet;
-    readonly subjectRegulations: $SingleLinkAccessor<MarketEntryApplication>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166GhaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace ComplianceRegulation {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace ComplianceRegulation {
     /**
      *   property status: active
      *
-     *   display name: 'RegulationCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regulationCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'SchemeEntryId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ComplianceRegulation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceRegulation, ComplianceRegulation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GhaReceipt, Iso3166GhaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceRegulation.Props = keyof ComplianceRegulation.Props,
-  > = $Osdk.Instance<ComplianceRegulation, OPTIONS, K>;
+    K extends keyof Iso3166GhaReceipt.Props = keyof Iso3166GhaReceipt.Props,
+  > = $Osdk.Instance<Iso3166GhaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceRegulation.Props = keyof ComplianceRegulation.Props,
+    K extends keyof Iso3166GhaReceipt.Props = keyof Iso3166GhaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceRegulation extends $ObjectTypeDefinition {
+export interface Iso3166GhaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceRegulation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166GhaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceRegulation.ObjectSet;
-    props: ComplianceRegulation.Props;
-    linksType: ComplianceRegulation.Links;
-    strictProps: ComplianceRegulation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ComplianceRegulation';
-    description: 'A statutory or regulatory instrument governing market-entry or procurement in Ghana, sourced from the statute catalog.';
-    displayName: 'Compliance Regulation';
+    objectSet: Iso3166GhaReceipt.ObjectSet;
+    props: Iso3166GhaReceipt.Props;
+    linksType: Iso3166GhaReceipt.Links;
+    strictProps: Iso3166GhaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166GhaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-GHA.';
+    displayName: 'ISO3166-GHA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface ComplianceRegulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
-      subjectRegulations: $ObjectMetadata.Link<MarketEntryApplication, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166GhaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface ComplianceRegulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface ComplianceRegulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegulationCode'
+       *   display name: 'OntologyVerificationState'
        */
-      regulationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'SchemeEntryId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ComplianceRegulation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceRegulation';
+    rid: 'ri.Iso3166GhaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceRegulation = {
+export const Iso3166GhaReceipt = {
   type: 'object',
-  apiName: 'ComplianceRegulation',
+  apiName: 'Iso3166GhaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceRegulation',
+    rid: 'ri.Iso3166GhaReceipt',
   },
-} satisfies ComplianceRegulation & { internalDoNotUseMetadata: { rid: string } } as ComplianceRegulation;
+} satisfies Iso3166GhaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166GhaReceipt;
